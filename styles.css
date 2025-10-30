@@ -1,0 +1,681 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #8B6D47;
+    --secondary-color: #A0826D;
+    --accent-color: #D4A574;
+    --text-dark: #2C2C2C;
+    --text-light: #555555;
+    --bg-light: #f9fafb;
+    --bg-white: #ffffff;
+    --cream-color: #F5EFE7;
+    --shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 6px 12px -3px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ========== HOME PAGE STYLES ========== */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    background: url('background.png') center/cover no-repeat fixed;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1rem;
+}
+
+/* Very subtle overlay */
+.home-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 0;
+}
+
+/* Profile section - transparent with card styling */
+.profile-section {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2.5rem 2rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-width: 550px;
+    width: 100%;
+    animation: fadeIn 0.8s ease-in;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-image {
+    width: 200px;
+    height: 200px;
+    margin: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.name {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 0.2rem;
+    letter-spacing: 2px;
+    text-shadow: none;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.position {
+    font-size: 1.05rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    text-shadow: none;
+    letter-spacing: 0.5px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 380px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8B6D47 0%, #A0826D 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 109, 71, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #D4A574 0%, #C9956A 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.3);
+}
+
+/* Instagram SVG Icon Styling */
+.instagram-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+    stroke: currentColor;
+    fill: none;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary .instagram-icon {
+    stroke-width: 2;
+}
+
+.btn-secondary:hover .instagram-icon {
+    animation: instagram-bounce 0.4s ease;
+}
+
+@keyframes instagram-bounce {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tagline {
+    margin-top: 0.8rem;
+    color: #3b3b3b;
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-style: italic;
+    text-shadow: none;
+    position: relative;
+    z-index: 1;
+    font-family: 'Courier New', monospace;
+}
+
+/* ========== MANIFESTO PAGE STYLES ========== */
+.manifesto-page {
+    background: url('background.png') center/cover no-repeat fixed;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+}
+
+.manifesto-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.05);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.manifesto-header {
+    background: linear-gradient(135deg, #8B6D47 0%, #A0826D 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 2rem;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+}
+
+.manifesto-header h1 {
+    font-size: 2.5rem;
+    margin: 1rem 0 0.3rem 0;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.manifesto-header p {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-3px);
+}
+
+/* Sections */
+section {
+    margin: 3rem 0;
+}
+
+section h2 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #8B6D47, #D4A574);
+    border-radius: 2px;
+}
+
+.mission-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 3rem auto;
+    max-width: 900px;
+}
+
+.mission-section p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+/* SVG Card Icon Styling */
+.card-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    margin: 0 auto 1rem;
+    color: #8B6D47;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: all 0.3s ease;
+}
+
+.plan-card:hover .card-icon,
+.experience-card:hover .card-icon {
+    color: #D4A574;
+    transform: scale(1.1);
+}
+
+/* Plans Grid - 2 Columns */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.plan-card {
+    background: var(--cream-color);
+    padding: 1.8rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 109, 71, 0.1);
+    text-align: center;
+}
+
+.plan-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.plan-card h3 {
+    font-size: 1.2rem;
+    color: #8B6D47;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.plan-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+/* Experience Grid - 2 Columns */
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.experience-card {
+    background: var(--cream-color);
+    padding: 1.8rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 109, 71, 0.1);
+    text-align: center;
+}
+
+.experience-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.experience-card h3 {
+    font-size: 1.2rem;
+    color: #8B6D47;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.experience-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+/* Contact Section */
+.contact-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 3rem auto;
+    max-width: 900px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+/* Footer Tagline */
+.footer-tagline {
+    text-align: center;
+    margin: 3rem 0 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #8B6D47 0%, #A0826D 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-tagline p {
+    font-size: 1.3rem;
+    color: white;
+    font-style: italic;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets and smaller laptops */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .name {
+        font-size: 2.2rem;
+    }
+
+    .position {
+        font-size: 1rem;
+    }
+
+    .manifesto-header h1 {
+        font-size: 2rem;
+    }
+
+    .manifesto-header p {
+        font-size: 1rem;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    .plans-grid,
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .profile-image {
+        width: 170px;
+        height: 170px;
+    }
+
+    .tagline {
+        font-size: 1.05rem;
+    }
+
+    .btn {
+        padding: 0.9rem 1.8rem;
+        font-size: 0.95rem;
+    }
+
+    .profile-section {
+        padding: 2rem 1.5rem;
+        border-radius: 25px;
+    }
+
+    .plan-card,
+    .experience-card {
+        padding: 1.5rem;
+    }
+
+    .plan-card h3,
+    .experience-card h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .home-container {
+        padding: 1rem;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .profile-section {
+        padding: 1.5rem 1.2rem;
+        margin: 0;
+        gap: 0.9rem;
+        border-radius: 20px;
+    }
+
+    .name {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    .position {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.85rem 1.5rem;
+        font-size: 0.9rem;
+        max-width: 100%;
+    }
+
+    .button-group {
+        gap: 0.8rem;
+        max-width: 100%;
+    }
+
+    .instagram-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 0.3rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .profile-image {
+        width: 140px;
+        height: 140px;
+        border: 6px solid white;
+    }
+
+    .manifesto-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .manifesto-header p {
+        font-size: 0.95rem;
+    }
+
+    section h2 {
+        font-size: 1.3rem;
+    }
+
+    .plans-grid,
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .plan-card,
+    .experience-card {
+        padding: 1.2rem;
+    }
+
+    .card-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .plan-card h3,
+    .experience-card h3 {
+        font-size: 1rem;
+    }
+
+    .plan-card p,
+    .experience-card p {
+        font-size: 0.9rem;
+    }
+
+    .footer-tagline p {
+        font-size: 1.1rem;
+    }
+
+    .container {
+        padding: 0.75rem;
+    }
+
+    .mission-section,
+    .contact-section {
+        padding: 1.5rem 1rem;
+    }
+
+    .mission-section p {
+        font-size: 1rem;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 320px) {
+    .name {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Selection */
+::selection {
+    background: #8B6D47;
+    color: white;
+}
+
+/* Smooth animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.plan-card,
+.experience-card {
+    animation: slideIn 0.5s ease-in-out;
+}
